@@ -31,9 +31,10 @@ class _EventAbcState extends State<EventAbc>
     final globalTheme = GlobalTheme.of(context);
     return [
           ShortcutRecorderWidget(
-            onShortcutAction: (configBean) {
+            onShortcutChangeAction: (defaultShortcutConfig, configBean) {
               _recorderConfigBean = configBean;
               updateState();
+              return false;
             },
           ).insets(all: kX),
           "${_buildPointerEventText("鼠标事件", mouseEvent)}\n\n${_buildPointerEventText("指针事件", pointerEvent)}\n\n$keyEvent\n\n${_buildHardwareKeyboardText(context)}\n\n"
