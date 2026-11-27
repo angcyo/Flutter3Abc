@@ -92,6 +92,8 @@ dependencies:
   # https://pub.dev/packages/liquid_glass_widgets
   # 液态玻璃小部件
   liquid_glass_widgets: ^1.7.0
+  # https://pub.dev/packages/liquidum
+  #liquidum: ^1.0.1
 
 #dependency_overrides:
 #  # Because flutter_html 3.0.0-beta.2 depends on csslib ^0.17.2 and no versions of flutter_html match >3.0.0-beta.2 <4.0.0, flutter_html ^3.0.0-beta.2 requires csslib ^0.17.2.
