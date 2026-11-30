@@ -114,5 +114,11 @@ class _PointerAbcState extends State<PointerAbc> with BaseAbcStateMixin {
         ..color = color
         ..style = .stroke,
     );
+    canvas.drawText(
+      circleInfo.radiusSide.toDigits(),
+      offset: circleInfo.center,
+      fontSize: 12,
+      textColor: color,
+    );
   }
 }
