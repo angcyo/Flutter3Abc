@@ -21,6 +21,7 @@ import 'package:flutter3_abc/src/hiblob_abc.dart';
 import 'package:flutter3_abc/src/liquid_glass_abc.dart';
 import 'package:flutter3_abc/src/mcp_server_abc.dart';
 import 'package:flutter3_abc/src/navigator_abc.dart';
+import 'package:flutter3_abc/src/pointer_abc.dart';
 import 'package:flutter3_abc/src/process_abc.dart';
 import 'package:flutter3_abc/src/protobuf_abc.dart';
 import 'package:flutter3_abc/src/skeleton_abc.dart';
@@ -315,6 +316,7 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/liquidGlassAbc", 'LiquidGlassAbc', (context) => const LiquidGlassAbc()),
   ("/hiblobAbc", 'HiblobAbc', (context) => const HiblobAbc()),
   ("/xzqhAbc", 'XzqhAbc', (context) => const XzqhAbc()),
+  ("/pointerAbc", 'PointerAbc', (context) => const PointerAbc()),
 ];
 
 //--

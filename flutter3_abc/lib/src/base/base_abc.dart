@@ -128,10 +128,7 @@ mixin BaseAbcStateMixin<T extends StatefulWidget> on State<T> {
       //不使用滚动组件
       if (bodyList.isNotEmpty) {
         //有多个child, 则使用Column包裹起来
-        body = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: bodyList,
-        );
+        body = Column(crossAxisAlignment: .start, children: bodyList);
       }
     }
     return body;
