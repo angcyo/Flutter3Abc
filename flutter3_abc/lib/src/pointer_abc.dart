@@ -72,19 +72,42 @@ class _PointerAbcState extends State<PointerAbc> with BaseAbcStateMixin {
         ),
         Colors.greenAccent,
       );
-      _drawCircleInfo(
-        canvas,
-        CircleInfo.fromPointsSameX(p1, p2),
-        Colors.purpleAccent,
+      final sameXCircle = CircleInfo.fromPointsSameX(p1, p2);
+      _drawCircleInfo(canvas, sameXCircle, Colors.purpleAccent, strokeWidth: 2);
+      final sameXCircle2 = sameXCircle.adjustCircleRadius(
+        keepPoint: p1,
+        newRadius: sameXCircle.radius / 2,
       );
       _drawCircleInfo(
         canvas,
-        CircleInfo.fromPointsSameY(p1, p2),
-        Colors.pinkAccent,
+        sameXCircle2,
+        Colors.purpleAccent,
+        strokeWidth: 2,
+      );
+      canvas.drawLine(
+        sameXCircle2.calculateNewPoint(keepPoint: p1, p2: p2),
+        p2,
+        Paint()
+          ..color = Colors.purpleAccent
+          ..strokeWidth = 2,
+      );
+      final sameYCircle = CircleInfo.fromPointsSameY(p1, p2);
+      _drawCircleInfo(canvas, sameYCircle, Colors.pinkAccent, strokeWidth: 2);
+      final sameYCircle2 = sameYCircle.adjustCircleRadius(
+        keepPoint: p1,
+        newRadius: sameYCircle.radius / 2,
+      );
+      _drawCircleInfo(canvas, sameYCircle2, Colors.pinkAccent, strokeWidth: 2);
+      canvas.drawLine(
+        sameYCircle2.calculateNewPoint(keepPoint: p1, p2: p2),
+        p2,
+        Paint()
+          ..color = Colors.pinkAccent
+          ..strokeWidth = 2,
       );
 
       //--
-    }, size: Size(double.infinity, 600)).gesture(
+    }, size: Size(double.infinity, $screenHeight * 0.9)).gesture(
       onTapDown: (details) {
         _downPosition = details.localPosition;
         _downMoveOffset = details.localPosition - _rectOrigin;
@@ -103,13 +126,19 @@ class _PointerAbcState extends State<PointerAbc> with BaseAbcStateMixin {
     );
   }
 
-  void _drawCircleInfo(Canvas canvas, CircleInfo circleInfo, Color color) {
+  void _drawCircleInfo(
+    Canvas canvas,
+    CircleInfo circleInfo,
+    Color color, {
+    double strokeWidth = 0,
+  }) {
     //--
     canvas.drawCircle(
       circleInfo.center,
       5,
       Paint()
         ..color = color
+        ..strokeWidth = strokeWidth
         ..style = .stroke,
     );
     canvas.drawCircle(
@@ -117,6 +146,7 @@ class _PointerAbcState extends State<PointerAbc> with BaseAbcStateMixin {
       circleInfo.radius,
       Paint()
         ..color = color
+        ..strokeWidth = strokeWidth
         ..style = .stroke,
     );
     canvas.drawText(
