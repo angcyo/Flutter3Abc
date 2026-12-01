@@ -77,6 +77,11 @@ class _PointerAbcState extends State<PointerAbc> with BaseAbcStateMixin {
         CircleInfo.fromPointsSameX(p1, p2),
         Colors.purpleAccent,
       );
+      _drawCircleInfo(
+        canvas,
+        CircleInfo.fromPointsSameY(p1, p2),
+        Colors.pinkAccent,
+      );
 
       //--
     }, size: Size(double.infinity, 600)).gesture(
