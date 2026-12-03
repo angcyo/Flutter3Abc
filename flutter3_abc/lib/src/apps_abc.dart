@@ -4,6 +4,7 @@ import 'package:apk_inspector/apk_inspector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter3_app/flutter3_app.dart';
 
+import '../flutter3_abc.dart';
 import 'base/app_details_page.dart';
 
 ///
@@ -29,10 +30,39 @@ class _AppsAbcState extends State<AppsAbc>
     with
         AbsScrollPage,
         RScrollPage,
-        RebuildPageTitleMixin /*, BaseAbcStateMixin*/ {
+        RebuildPageTitleMixin,
+        RebuildPageAppBarMixin /*, BaseAbcStateMixin*/ {
   @override
   String? getTitle(BuildContext context) {
     return super.getTitle(context)?.connect(_apps?.length.toString().wph);
+  }
+
+  @override
+  List<Widget>? buildAppBarActions(BuildContext context) {
+    return [
+      loadAbcSvgWidget(
+        _sortType == .nameSortAsc
+            ? abcSvgAssets.nameSortAsc
+            : abcSvgAssets.nameSortDesc,
+        size: 20,
+        tintColor: getAppBarForegroundColor(context),
+      ).icon(() {
+        _sortType = _sortType == .nameSortAsc ? .nameSortDesc : .nameSortAsc;
+        startRefresh();
+        rebuildAppBar();
+      }),
+      loadAbcSvgWidget(
+        _sortType == .dateSortAsc
+            ? abcSvgAssets.dateSortAsc
+            : abcSvgAssets.dateSortDesc,
+        size: 20,
+        tintColor: getAppBarForegroundColor(context),
+      ).icon(() {
+        _sortType = _sortType == .dateSortAsc ? .dateSortDesc : .dateSortAsc;
+        startRefresh();
+        rebuildAppBar();
+      }),
+    ];
   }
 
   @override
@@ -41,11 +71,34 @@ class _AppsAbcState extends State<AppsAbc>
     super.initState();
   }
 
+  /// 应用列表
   List<AppInfoBean>? _apps;
+
+  /// 应用排序方式
+  AppSortType _sortType = AppSortType.nameSortAsc;
 
   @override
   FutureOr<dynamic> onLoadData() async {
-    final apps = await listApps();
+    final apps = _apps ?? await listApps();
+    apps.sort((a, b) {
+      final appSummaryA = a.appSummary;
+      final appSummaryB = b.appSummary;
+      // 名称排序
+      if (_sortType == AppSortType.nameSortAsc ||
+          _sortType == AppSortType.nameSortDesc) {
+        return _sortType == AppSortType.nameSortAsc
+            ? appSummaryA.label.compareTo(appSummaryB.label)
+            : appSummaryB.label.compareTo(appSummaryA.label);
+      }
+      // 日期排序
+      return _sortType == AppSortType.dateSortAsc
+          ? (appSummaryA.lastUpdateTime ?? DateTime.now()).compareTo(
+              appSummaryB.lastUpdateTime ?? DateTime.now(),
+            )
+          : (appSummaryB.lastUpdateTime ?? DateTime.now()).compareTo(
+              appSummaryA.lastUpdateTime ?? DateTime.now(),
+            );
+    });
     _apps = apps;
     loadBeanEnd(
       apps,
@@ -80,7 +133,12 @@ class _AppInfoTileState extends State<AppInfoTile> {
             ),
           )
           .text(),
-      subtitle: appSummary.packageName.text(style: globalTheme.textDesStyle),
+      subtitle: appSummary.packageName
+          .connect(
+            "\n${appSummary.firstInstallTime}"
+            "\n${appSummary.lastUpdateTime}",
+          )
+          .text(style: globalTheme.textDesStyle),
       leading: appSummary.icon?.toImageWidget(size: 40),
       onTap: () {
         buildContext?.pushWidget(
@@ -104,6 +162,21 @@ class AppInfoBean {
   AppDetails? appDetails;
 
   AppInfoBean({required this.appSummary, this.appDetails});
+}
+
+/// 排序方式
+enum AppSortType {
+  /// 名称升序
+  nameSortAsc,
+
+  /// 名称倒序
+  nameSortDesc,
+
+  /// 日期升序
+  dateSortAsc,
+
+  /// 日期倒序
+  dateSortDesc,
 }
 
 //MARK: - ApkInspector

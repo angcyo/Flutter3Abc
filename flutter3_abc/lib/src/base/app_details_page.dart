@@ -86,6 +86,14 @@ class _AppDetailsPageState extends State<AppDetailsPage> with AbsScrollPage {
                 'sourceDir: ${d.sourceDir ?? 'unknown'}',
                 style: globalTheme.textDesStyle,
               ),
+              Text(
+                'firstInstallTime: ${d.firstInstallTime ?? 'unknown'}',
+                style: globalTheme.textDesStyle,
+              ),
+              Text(
+                'lastUpdateTime: ${d.lastUpdateTime ?? 'unknown'}',
+                style: globalTheme.textDesStyle,
+              ),
               const Divider(),
               Text('Risk score ${risk.score}/100'),
               for (final f in risk.factors) Text('  $f'),

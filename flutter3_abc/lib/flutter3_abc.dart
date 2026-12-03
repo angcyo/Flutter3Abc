@@ -367,3 +367,7 @@ Widget? loadAbcImageWidget(String? key, {
       width: width,
       height: height,
     );
+
+
+/// [$AssetsSvgGen]
+$AssetsSvgGen get abcSvgAssets => Assets.svg;

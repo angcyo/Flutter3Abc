@@ -165,6 +165,14 @@ class $AssetsSvgGen {
   String get averageWidth =>
       'packages/flutter3_abc/assets/svg/average_width.svg';
 
+  /// File path: assets/svg/date_sort_asc.svg
+  String get dateSortAsc =>
+      'packages/flutter3_abc/assets/svg/date_sort_asc.svg';
+
+  /// File path: assets/svg/date_sort_desc.svg
+  String get dateSortDesc =>
+      'packages/flutter3_abc/assets/svg/date_sort_desc.svg';
+
   /// File path: assets/svg/flip_horizontal.svg
   String get flipHorizontal =>
       'packages/flutter3_abc/assets/svg/flip_horizontal.svg';
@@ -181,6 +189,14 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/more_tip.svg
   String get moreTip => 'packages/flutter3_abc/assets/svg/more_tip.svg';
+
+  /// File path: assets/svg/name_sort_asc.svg
+  String get nameSortAsc =>
+      'packages/flutter3_abc/assets/svg/name_sort_asc.svg';
+
+  /// File path: assets/svg/name_sort_desc.svg
+  String get nameSortDesc =>
+      'packages/flutter3_abc/assets/svg/name_sort_desc.svg';
 
   /// File path: assets/svg/nav_arrow_tip.svg
   String get navArrowTip =>
@@ -247,11 +263,15 @@ class $AssetsSvgGen {
     averageSize,
     averageVertical,
     averageWidth,
+    dateSortAsc,
+    dateSortDesc,
     flipHorizontal,
     flipVertical,
     fold,
     iconLayer,
     moreTip,
+    nameSortAsc,
+    nameSortDesc,
     navArrowTip,
     navCanvas,
     navMenu,
