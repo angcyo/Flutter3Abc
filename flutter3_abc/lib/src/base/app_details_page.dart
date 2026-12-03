@@ -20,14 +20,15 @@ class AppDetailsPage extends StatefulWidget {
   State<AppDetailsPage> createState() => _AppDetailsPageState();
 }
 
-class _AppDetailsPageState extends State<AppDetailsPage> {
+class _AppDetailsPageState extends State<AppDetailsPage> with AbsScrollPage {
   AppDetails? _appDetails;
 
   @override
   Widget build(BuildContext context) {
     final globalTheme = GlobalTheme.of(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: buildAppBar(
+        context,
         title: Text(widget.label ?? 'Details'),
         actions: [
           // Share button
