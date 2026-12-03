@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter3_abc/src/3d_abc.dart';
+import 'package:flutter3_abc/src/apps_abc.dart';
 import 'package:flutter3_abc/src/confetti_abc.dart';
 import 'package:flutter3_abc/src/dial_layout_abc.dart';
 import 'package:flutter3_abc/src/fitted_shape_abc.dart';
@@ -168,6 +169,7 @@ typedef AbcRouteConfig = (String key, String? title, WidgetBuilder build);
 /// 桌面/移动 公共的abc页面路由
 final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/basics", 'BasicsAbc', (context) => const BasicsAbc()),
+  if(isAndroid) ("/appsAbc", 'AppsAbc', (context) => const AppsAbc()),
   ("/silverList", 'SilverListAbc', (context) => const SilverListAbc()),
   ("/silverGrid", 'SilverGridAbc', (context) => const SilverGridAbc()),
   ("/sliver", 'SliverAbc', (context) => const SliverAbc()),
