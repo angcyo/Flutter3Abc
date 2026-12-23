@@ -22,6 +22,7 @@ import 'package:flutter3_abc/src/hiblob_abc.dart';
 import 'package:flutter3_abc/src/liquid_glass_abc.dart';
 import 'package:flutter3_abc/src/mcp_server_abc.dart';
 import 'package:flutter3_abc/src/navigator_abc.dart';
+import 'package:flutter3_abc/src/particle_text_abc.dart';
 import 'package:flutter3_abc/src/pointer_abc.dart';
 import 'package:flutter3_abc/src/process_abc.dart';
 import 'package:flutter3_abc/src/protobuf_abc.dart';
@@ -169,7 +170,7 @@ typedef AbcRouteConfig = (String key, String? title, WidgetBuilder build);
 /// 桌面/移动 公共的abc页面路由
 final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/basics", 'BasicsAbc', (context) => const BasicsAbc()),
-  if(isAndroid) ("/appsAbc", 'AppsAbc', (context) => const AppsAbc()),
+  if (isAndroid) ("/appsAbc", 'AppsAbc', (context) => const AppsAbc()),
   ("/silverList", 'SilverListAbc', (context) => const SilverListAbc()),
   ("/silverGrid", 'SilverGridAbc', (context) => const SilverGridAbc()),
   ("/sliver", 'SliverAbc', (context) => const SliverAbc()),
@@ -178,9 +179,9 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/RItemTile", 'RItemTileAbc', (context) => const RItemTileAbc()),
   ("/RLoadMore", 'RLoadMoreAbc', (context) => const RLoadMoreAbc()),
   (
-  "/notificationListener",
-  'NotificationListenerAbc',
-      (context) => const NotificationListenerAbc()
+    "/notificationListener",
+    'NotificationListenerAbc',
+    (context) => const NotificationListenerAbc(),
   ),
   ("/widget", 'WidgetAbc', (context) => const WidgetAbc()),
   ("/layout", 'LayoutAbc', (context) => const LayoutAbc()),
@@ -193,9 +194,9 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/menu", 'MenuAbc', (context) => const MenuAbc()),
   ("/button", 'ButtonAbc', (context) => const ButtonAbc()),
   (
-  "/materialWidget",
-  'MaterialWidgetAbc',
-      (context) => const MaterialWidgetAbc()
+    "/materialWidget",
+    'MaterialWidgetAbc',
+    (context) => const MaterialWidgetAbc(),
   ),
   ("/pageLifecycle", 'PageLifecycleAbc', (context) => const PageLifecycleAbc()),
   ("/boxShadow", 'BoxShadowAbc', (context) => const BoxShadowAbc()),
@@ -204,11 +205,7 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/markdown", 'MarkdownAbc', (context) => const MarkdownAbc()),
   ("/overlay", 'OverlayAbc', (context) => const OverlayAbc()),
   ("/appBar", 'AppBarAbc', (context) => const AppBarAbc()),
-  (
-  "/navigationBar",
-  'NavigationBarAbc',
-      (context) => const NavigationBarAbc()
-  ),
+  ("/navigationBar", 'NavigationBarAbc', (context) => const NavigationBarAbc()),
   ("/tabBar", 'TabBarAbc', (context) => const TabBarAbc()),
   ("/dialog", 'DialogAbc', (context) => const DialogAbc()),
   ("/popup", 'PopupAbc', (context) => const PopupAbc()),
@@ -240,24 +237,24 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/matrix2", 'MatrixAbc2', (context) => const MatrixAbc2()),
   ("/MatrixGesture", 'MatrixGestureAbc', (context) => const MatrixGestureAbc()),
   (
-  "/scrollBehavior",
-  'ScrollBehaviorAbc',
-      (context) => const ScrollBehaviorAbc()
+    "/scrollBehavior",
+    'ScrollBehaviorAbc',
+    (context) => const ScrollBehaviorAbc(),
   ),
   (
-  "/nestedScrollView",
-  'NestedScrollViewAbc',
-      (context) => const NestedScrollViewAbc()
+    "/nestedScrollView",
+    'NestedScrollViewAbc',
+    (context) => const NestedScrollViewAbc(),
   ),
   (
-  "/sliverScrollCoordinate",
-  'SliverScrollCoordinateAbc',
-      (context) => const SliverScrollCoordinateAbc()
+    "/sliverScrollCoordinate",
+    'SliverScrollCoordinateAbc',
+    (context) => const SliverScrollCoordinateAbc(),
   ),
   (
-  "/scrollListener",
-  'ScrollListenerAbc',
-      (context) => const ScrollListenerAbc()
+    "/scrollListener",
+    'ScrollListenerAbc',
+    (context) => const ScrollListenerAbc(),
   ),
   ("/bluetooth", 'BluetoothAbc', (context) => const BluetoothAbc()),
   ("/nsd", 'NsdAbc', (context) => const NsdAbc()),
@@ -269,9 +266,9 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/TabLayout", 'TabLayoutAbc', (context) => const TabLayoutAbc()),
   ("/pageView", 'PageViewAbc', (context) => const PageViewAbc()),
   (
-  "/ReorderableList",
-  'ReorderableListAbc',
-      (context) => const ReorderableListAbc()
+    "/ReorderableList",
+    'ReorderableListAbc',
+    (context) => const ReorderableListAbc(),
   ),
   ("/draggable", 'DraggableAbc', (context) => const DraggableAbc()),
   ("/Code", 'CodeAbc', (context) => const CodeAbc()),
@@ -280,9 +277,9 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/Excel", 'ExcelAbc', (context) => const ExcelAbc()),
   ("/UrlLauncher", 'UrlLauncherAbc', (context) => const UrlLauncherAbc()),
   (
-  "/FirmwareUpgradePage",
-  'FirmwareUpgradePage',
-      (context) => const FirmwareUpgradePage()
+    "/FirmwareUpgradePage",
+    'FirmwareUpgradePage',
+    (context) => const FirmwareUpgradePage(),
   ),
   ("/shelf", 'ShelfAbc', (context) => const ShelfAbc()),
   ("/socket", 'SocketAbc', (context) => const SocketAbc()),
@@ -291,9 +288,9 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/udpService2", 'UdpServiceAbc2 $kGo', (context) => const UdpService2Abc()),
   ("/MCPServer", 'MCPServerAbc', (context) => const MCPServerAbc()),
   (
-  "/CoverCameraUpgrade",
-  'CoverCameraUpgradeAbc',
-      (context) => const CoverCameraAbc()
+    "/CoverCameraUpgrade",
+    'CoverCameraUpgradeAbc',
+    (context) => const CoverCameraAbc(),
   ),
   ("/simulation", 'SimulationAbc', (context) => const SimulationAbc()),
   ("/path", 'PathAbc', (context) => const PathAbc()),
@@ -319,6 +316,7 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/hiblobAbc", 'HiblobAbc', (context) => const HiblobAbc()),
   ("/xzqhAbc", 'XzqhAbc', (context) => const XzqhAbc()),
   ("/pointerAbc", 'PointerAbc', (context) => const PointerAbc()),
+  ("/particleTextAbc", 'ParticleTextAbc', (context) => const ParticleTextAbc()),
 ];
 
 //--
@@ -333,41 +331,40 @@ set lastJumpRoutePath(String? value) {
 //--
 
 /// [loadAssetSvgWidget]
-Widget loadAbcSvgWidget(String key, {
+Widget loadAbcSvgWidget(
+  String key, {
   Color? tintColor,
   UiColorFilter? colorFilter,
   BoxFit fit = BoxFit.contain,
   double? size,
   double? width,
   double? height,
-}) =>
-    loadAssetSvgWidget(
-      key,
-      package: Assets.package,
-      tintColor: tintColor,
-      colorFilter: colorFilter,
-      size: size,
-      width: width,
-      height: height,
-      fit: fit,
-    );
+}) => loadAssetSvgWidget(
+  key,
+  package: Assets.package,
+  tintColor: tintColor,
+  colorFilter: colorFilter,
+  size: size,
+  width: width,
+  height: height,
+  fit: fit,
+);
 
 /// [loadAssetImageWidget]
-Widget? loadAbcImageWidget(String? key, {
+Widget? loadAbcImageWidget(
+  String? key, {
   BoxFit? fit,
   double? size,
   double? width,
   double? height,
-}) =>
-    loadAssetImageWidget(
-      key,
-      package: Assets.package,
-      fit: fit,
-      size: size,
-      width: width,
-      height: height,
-    );
-
+}) => loadAssetImageWidget(
+  key,
+  package: Assets.package,
+  fit: fit,
+  size: size,
+  width: width,
+  height: height,
+);
 
 /// [$AssetsSvgGen]
 $AssetsSvgGen get abcSvgAssets => Assets.svg;
