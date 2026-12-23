@@ -40,7 +40,7 @@ class _RLoadMoreAbcState extends State<RLoadMoreAbc> {
   @override
   void initState() {
     super.initState();
-    scrollController.updateAdapterState(WidgetBuildState.loading);
+    scrollController.updateAdapterState(.loading, null);
   }
 
   @override
@@ -93,7 +93,7 @@ class _RLoadMoreAbcState extends State<RLoadMoreAbc> {
             minHeight: buttonMinHeight,
             padding: padding,
             onTap: () {
-              scrollController.updateAdapterState(WidgetBuildState.loading);
+              scrollController.updateAdapterState(.loading, null);
             },
             child: '加载中...'.text(),
           ),
@@ -126,7 +126,7 @@ class _RLoadMoreAbcState extends State<RLoadMoreAbc> {
             minHeight: buttonMinHeight,
             padding: padding,
             onTap: () {
-              scrollController.updateLoadMoreState(WidgetBuildState.loading);
+              scrollController.updateLoadMoreState(.loading, null);
             },
             child: 'loadMore'.text(),
           ),
@@ -135,7 +135,7 @@ class _RLoadMoreAbcState extends State<RLoadMoreAbc> {
             minHeight: buttonMinHeight,
             padding: padding,
             onTap: () {
-              scrollController.updateLoadMoreState(WidgetBuildState.empty);
+              scrollController.updateLoadMoreState(.empty, null);
             },
             child: 'noMore'.text(),
           ),
