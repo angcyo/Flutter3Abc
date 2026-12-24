@@ -26,6 +26,7 @@ import 'package:flutter3_abc/src/particle_text_abc.dart';
 import 'package:flutter3_abc/src/pointer_abc.dart';
 import 'package:flutter3_abc/src/process_abc.dart';
 import 'package:flutter3_abc/src/protobuf_abc.dart';
+import 'package:flutter3_abc/src/rgb_to_hsl_abc.dart';
 import 'package:flutter3_abc/src/skeleton_abc.dart';
 import 'package:flutter3_abc/src/slider_captcha_abc.dart';
 import 'package:flutter3_abc/src/socket_abc.dart';
@@ -323,6 +324,7 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
     'StackedWidgetAbc',
     (context) => const StackedWidgetAbc(),
   ),
+  ("/rgbToHslAbc", 'RgbToHslAbc', (context) => const RgbToHslAbc()),
 ];
 
 //--
