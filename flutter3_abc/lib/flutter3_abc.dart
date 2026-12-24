@@ -29,6 +29,7 @@ import 'package:flutter3_abc/src/protobuf_abc.dart';
 import 'package:flutter3_abc/src/skeleton_abc.dart';
 import 'package:flutter3_abc/src/slider_captcha_abc.dart';
 import 'package:flutter3_abc/src/socket_abc.dart';
+import 'package:flutter3_abc/src/stacked_widget_abc.dart';
 import 'package:flutter3_abc/src/udp_service2_abc.dart';
 import 'package:flutter3_abc/src/xzqh_abc.dart';
 import 'package:flutter3_app/flutter3_app.dart';
@@ -317,6 +318,11 @@ final flutter3AbcRoutes = <AbcRouteConfig>[
   ("/xzqhAbc", 'XzqhAbc', (context) => const XzqhAbc()),
   ("/pointerAbc", 'PointerAbc', (context) => const PointerAbc()),
   ("/particleTextAbc", 'ParticleTextAbc', (context) => const ParticleTextAbc()),
+  (
+    "/stackedWidgetAbc",
+    'StackedWidgetAbc',
+    (context) => const StackedWidgetAbc(),
+  ),
 ];
 
 //--
